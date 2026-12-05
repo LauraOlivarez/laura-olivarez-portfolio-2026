@@ -18,6 +18,30 @@ function renderSegments(value) {
   ))
 }
 
+// Section with an intro, an image and mono-labelled fields (Problem / Role / Approach / Key Decision / Outcome).
+function NoteSection({ section }) {
+  return (
+    <div className="story-block story-note">
+      <p className="story-block__label">{section.label}</p>
+      <p className="story-note__intro">{section.intro}</p>
+      <div className="story-figure">
+        <ZoomImage src={section.image} alt={section.imageAlt} caption={section.imageCaption} />
+      </div>
+      {section.fields.map((field) => (
+        <div className="story-field" key={field.label}>
+          <p className="story-field__label">{field.label}</p>
+          <p className="story-block__text">{field.text}</p>
+        </div>
+      ))}
+      <p className="story-note__linkrow">
+        <Link className="story-note__link" to={section.linkTo}>
+          {section.linkLabel}
+        </Link>
+      </p>
+    </div>
+  )
+}
+
 function ProductStoryContent() {
   const { slug } = useParams()
   const story = productStories[slug]
@@ -35,7 +59,10 @@ function ProductStoryContent() {
       {story.tools && <p className="story-tools">Tools: {story.tools}</p>}
       {story.confidentialNote && <p className="story-confidential measure">{story.confidentialNote}</p>}
 
-      {story.sections.map((section) => (
+      {story.sections.map((section) =>
+        section.kind === 'note' ? (
+          <NoteSection section={section} key={section.label} />
+        ) : (
         <div className="story-block" key={section.label || section.problem.slice(0, 20)}>
           {section.label && (
             <p className="story-block__label" id={section.anchorId}>
@@ -100,7 +127,8 @@ function ProductStoryContent() {
 
           {section.closingLine && <p className="story-closing measure">&ldquo;{section.closingLine}&rdquo;</p>}
         </div>
-      ))}
+        ),
+      )}
 
       {story.journey && <DilityRebuild journey={story.journey} />}
 

@@ -7,7 +7,7 @@ import dilityRebuildImage from '../assets/images/dility-rebuild-magic-patterns.j
 import dilityWixImage from '../assets/images/dility-wix-early-landing.jpg'
 import dilityGrowthImage from '../assets/images/dility-growth-projection.png'
 import teamworxAuditImage from '../assets/images/teamworx-ux-audit-table.jpg'
-import teamworxAuditTeaser from '../assets/images/teamworx-ux-audit-table-teaser.jpg'
+import teamworxCardImage from '../assets/images/thinking/prototype-magic-patterns-v0-1.jpg'
 
 export const evidence = [
   {
@@ -102,11 +102,10 @@ export const projects = [
     companyUrl: 'https://www.teamworxsecurity.com/',
     companyNote: null,
     evidence: null,
-    // Cropped 4:3 teaser (same aspect ratio as the placeholder it replaced); the full table opens on enlarge.
-    teaserImage: teamworxAuditTeaser,
-    teaserFullImage: teamworxAuditImage,
-    teaserImageAlt: "Section of a larger spreadsheet scoring table, cut off at the right and bottom. Rows list UX criteria such as clarity and simplicity, consistency, feedback and error prevention, accessibility, and Fitts's, Hick's, Jakob's and Miller's laws, each scored from -1 to 1. Columns show user pain, business pain, an average, an impact percentage and a complexity score.",
-    teaserCaption: "A section of the UX audit scoring table, shown with sample data. Criteria are scored from -1 to 1 and combined with user pain and business pain into an impact percentage. Not client data.",
+    // Illustrative SignalFlow prototype (thinking exercise), not client work.
+    teaserImage: teamworxCardImage,
+    teaserImageAlt: 'SignalFlow prototype, version 0.1, a thinking exercise standing in for confidential work. Not client work.',
+    teaserCaption: 'Illustrative: SignalFlow prototype v0.1. Not client work.',
   },
 ]
 
@@ -441,7 +440,40 @@ export const productStories = {
       'This engagement included work on a future map/roadmap feature that is confidential and excluded from both sections below.',
     sections: [
       {
-        label: 'Section A — UX Audit & Accessibility Prioritization',
+        kind: 'note',
+        label: 'Section A — Observability Dashboard',
+        intro:
+          'The prototype shown here is an example, not client work. It stands in for my work on a future map feature, which is confidential. It shows the process I had to use when I had no access to users.',
+        image: teamworxCardImage,
+        imageAlt: 'SignalFlow prototype, version 0.1, a thinking exercise standing in for confidential work. Not client work.',
+        imageCaption: 'Illustrative: SignalFlow prototype v0.1. Not client work.',
+        fields: [
+          {
+            label: 'Problem',
+            text: "My most relevant work is a cybersecurity product built under government restrictions, including a future map feature that is confidential. I couldn't show it, and I couldn't talk to real users. The question was how to show how I think without showing what I'm not allowed to.",
+          },
+          {
+            label: 'Role',
+            text: 'Solo, end to end, on the example: research, synthesis and prototyping. SignalFlow is a thinking exercise. There is no client and no shipped product.',
+          },
+          {
+            label: 'Approach',
+            text: 'I recreated the constraint, not the project: a domain I had no experience in (observability dashboards) and no user access. I researched, looked for patterns, and prototyped fast with Figma Make and Magic Patterns. Three themes kept coming up: alert fatigue, fragmented tools and integration gaps, and data without meaning.',
+          },
+          {
+            label: 'Key Decision',
+            text: "I framed the problem as decision-making failure under pressure, not data overload. One practitioner's survey response supported that, so I treat it as a strong hypothesis, not a validated solution.",
+          },
+          {
+            label: 'Outcome',
+            text: 'A set of prototypes that work as thinking artifacts. No outcome metric is claimed, and the finding needs more practitioner input before it is more than a hypothesis.',
+          },
+        ],
+        linkLabel: "See how I work when I don't know the domain",
+        linkTo: '/thinking#ex-heading',
+      },
+      {
+        label: 'Section B — UX Audit & Accessibility Prioritization',
         problem: 'No existing audit rigor or prioritization framework for UX issues on the platform.',
         role: "Applied a UX audit scoring system I had already created to the platform's interface.",
         change:
@@ -454,7 +486,7 @@ export const productStories = {
           'Color contrast and font size changes were greenlit; other changes (e.g. input field formatting) were blocked by code constraints — an honest, partial outcome. New components built following UX laws and principles received positive feedback from user testers.',
       },
       {
-        label: 'Section B — 0-to-1 Systems Building',
+        label: 'Section C — 0-to-1 Systems Building',
         problem: 'No design system, no single source of truth for UX decisions, no documented feature request process.',
         role: 'Built these systems from the ground up during the engagement.',
         change:
@@ -621,7 +653,7 @@ export const unknownFormula = {
 // Board images: drop a file named after `figure.file` into src/assets/images/thinking/
 // (png, jpg, jpeg or webp) and it replaces the placeholder and becomes enlargeable.
 export const unknownExample = {
-  label: 'WORKED EXAMPLE · APRIL 2026 · SOLO EXPERIMENT · NO CLIENT · NO SHIPPED PRODUCT · NOT VALIDATED WITH USERS',
+  label: 'WORKED EXAMPLE · APRIL 2026 · SOLO EXPERIMENT · NO CLIENT · NO SHIPPED PRODUCT · RESTRICTED USER VALIDATION',
   heading: "What I do when I don't know the domain",
   intro:
     'A month-long experiment in a space I had no real experience in: data-intensive observability dashboards. The usual route is deep stakeholder interviews, shadowing users and slowly building domain knowledge. I asked a different question: can I understand a space without direct access to users, using only research, patterns and limited feedback?',

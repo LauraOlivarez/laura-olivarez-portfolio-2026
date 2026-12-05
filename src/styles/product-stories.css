@@ -75,3 +75,32 @@
 .work-index {
   margin-top: 1rem;
 }
+
+/* Section A: a note on this example */
+.story-note__intro {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
+.story-note__linkrow {
+  margin-top: 1.25rem;
+}
+
+.story-note__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-support);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.story-note__link:hover {
+  color: var(--color-accent);
+}
