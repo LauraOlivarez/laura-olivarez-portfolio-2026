@@ -1,11 +1,11 @@
 import RequireMode from '../components/RequireMode'
-import { labItems } from '../data/content'
+import { essays, labItems } from '../data/content'
 
 function LabContent() {
   return (
     <section className="section container">
       <p className="eyebrow">Lab</p>
-      <h1 className="page-title">Experiments outside client work.</h1>
+      <h1 className="page-title">Experiments outside client work, and a few things I’ve written.</h1>
 
       <div className="lab-list">
         {labItems.map((item) => (
@@ -27,6 +27,32 @@ function LabContent() {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="lab-writing" id="writing">
+        <h2 className="lab-writing__title">Writing</h2>
+        <div className="lab-list">
+          {essays.map((essay) => (
+            <article className="lab-entry" key={essay.url}>
+              <div className="lab-entry__head">
+                <h3 className="lab-entry__title">
+                  <a className="lab-entry__title-link" href={essay.url} target="_blank" rel="noopener noreferrer">
+                    {essay.title}
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </h3>
+                <span className="status-tag">Essay</span>
+              </div>
+              <p className="archive-entry__meta">{essay.date}</p>
+              <p className="lab-entry__desc">{essay.dek}</p>
+              <div className="lab-entry__links">
+                <a className="text-link" href={essay.url} target="_blank" rel="noopener noreferrer">
+                  Read on LinkedIn →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

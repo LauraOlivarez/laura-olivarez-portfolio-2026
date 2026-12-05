@@ -19,6 +19,9 @@ export default function ZoomImage({
   compact = false,
   clampCaption = false,
   linkTo,
+  ratio,
+  fullSrc,
+  hint = 'Enlarge',
 }) {
   const [open, setOpen] = useState(false)
   const dialogRef = useRef(null)
@@ -44,7 +47,10 @@ export default function ZoomImage({
   }
 
   return (
-    <figure className={`zoom${compact ? ' zoom--compact' : ''}`}>
+    <figure
+      className={`zoom${compact ? ' zoom--compact' : ''}${ratio ? ' zoom--ratio' : ''}${fullSrc ? ' zoom--partial' : ''}`}
+      style={ratio ? { '--zoom-ratio': ratio } : undefined}
+    >
       {linkTo ? (
         <div className="zoom__frame">
           <Link className="zoom__link" to={linkTo} tabIndex={-1} aria-hidden="true">
@@ -80,7 +86,7 @@ export default function ZoomImage({
           <span className="visually-hidden">Enlarge image: </span>
           <img src={src} alt={alt} loading="lazy" />
           <span className="zoom__hint" aria-hidden="true">
-            Enlarge
+            {hint}
           </span>
         </button>
       )}
@@ -101,7 +107,7 @@ export default function ZoomImage({
               Close
               <span aria-hidden="true"> ✕</span>
             </button>
-            {open && <img className="zoom-dialog__img" src={src} alt={alt} />}
+            {open && <img className="zoom-dialog__img" src={fullSrc || src} alt={alt} />}
             {caption && <p className="zoom-dialog__caption">{caption}</p>}
           </div>
         </div>

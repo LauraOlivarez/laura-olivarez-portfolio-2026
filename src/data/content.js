@@ -6,6 +6,8 @@ import verivoxMicrocopyBanner from '../assets/images/verivox-microcopy-banner.jp
 import dilityRebuildImage from '../assets/images/dility-rebuild-magic-patterns.jpg'
 import dilityWixImage from '../assets/images/dility-wix-early-landing.jpg'
 import dilityGrowthImage from '../assets/images/dility-growth-projection.png'
+import teamworxAuditImage from '../assets/images/teamworx-ux-audit-table.jpg'
+import teamworxAuditTeaser from '../assets/images/teamworx-ux-audit-table-teaser.jpg'
 
 export const evidence = [
   {
@@ -100,8 +102,11 @@ export const projects = [
     companyUrl: 'https://www.teamworxsecurity.com/',
     companyNote: null,
     evidence: null,
-    teaserPlaceholder:
-      'COMING SOON: image of the UX audit scoring framework — Impact Score grading system (A–D) and example scoring breakdown, illustrated with sample data.',
+    // Cropped 4:3 teaser (same aspect ratio as the placeholder it replaced); the full table opens on enlarge.
+    teaserImage: teamworxAuditTeaser,
+    teaserFullImage: teamworxAuditImage,
+    teaserImageAlt: "Section of a larger spreadsheet scoring table, cut off at the right and bottom. Rows list UX criteria such as clarity and simplicity, consistency, feedback and error prevention, accessibility, and Fitts's, Hick's, Jakob's and Miller's laws, each scored from -1 to 1. Columns show user pain, business pain, an average, an impact percentage and a complexity score.",
+    teaserCaption: "A section of the UX audit scoring table, shown with sample data. Criteria are scored from -1 to 1 and combined with user pain and business pain into an impact percentage. Not client data.",
   },
 ]
 
@@ -438,9 +443,12 @@ export const productStories = {
       {
         label: 'Section A — UX Audit & Accessibility Prioritization',
         problem: 'No existing audit rigor or prioritization framework for UX issues on the platform.',
-        role: 'Built a weighted UX audit scoring framework from scratch.',
+        role: "Applied a UX audit scoring system I had already created to the platform's interface.",
         change:
-          'Criteria scored -1 to 1, cross-referenced against User Pain and Business Pain (1–5 scale), producing an Impact Score (%) per category, graded A–D (Excellent Experience → UX at Risk). Covered heuristics (Clarity, Consistency, Feedback, Fitts\'s / Hick\'s / Jakob\'s / Miller\'s Laws, Gestalt) and WCAG POUR pillars. Prioritized recommendations at the intersection of "UX at Risk" scores and elevated business pain, run through a feasibility pass with engineering rather than handed off as a mandate. Accessibility — color contrast, font size, positioning, grouping — was the headline focus.',
+          'I used my scoring system to rate each criterion from -1 to 1 and cross-reference it against User Pain and Business Pain (1–5 scale), which produced an Impact Score (%) per category, graded A–D (Excellent Experience → UX at Risk). Covered heuristics (Clarity, Consistency, Feedback, Fitts\'s / Hick\'s / Jakob\'s / Miller\'s Laws, Gestalt) and WCAG POUR pillars. Prioritized recommendations at the intersection of "UX at Risk" scores and elevated business pain, run through a feasibility pass with engineering rather than handed off as a mandate. Accessibility — color contrast, font size, positioning, grouping — was the headline focus.',
+        image: teamworxAuditImage,
+        imageAlt: "Section of a larger spreadsheet scoring table, cut off at the right and bottom. Rows list UX criteria such as clarity and simplicity, consistency, feedback and error prevention, accessibility, and Fitts's, Hick's, Jakob's and Miller's laws, each scored from -1 to 1. Columns show user pain, business pain, an average, an impact percentage and a complexity score.",
+        imageCaption: "A section of the UX audit scoring table, shown with sample data. Criteria are scored from -1 to 1 and combined with user pain and business pain into an impact percentage. Not client data.",
         why: 'Focused limited engineering time on what was both broken and costly to the business, not just what was broken.',
         evidenceNote:
           'Color contrast and font size changes were greenlit; other changes (e.g. input field formatting) were blocked by code constraints — an honest, partial outcome. New components built following UX laws and principles received positive feedback from user testers.',
@@ -483,13 +491,8 @@ export const philosophy = [
   },
 ]
 
+// Shown on the Lab page under "Writing", most recent first. ("How to Work With Me" lives on About: see workWithMe.)
 export const essays = [
-  {
-    title: 'How to Work With Me (Including Template)',
-    date: 'Sept 30, 2025',
-    dek: 'A personal working-style guide — how I work best, what doesn\'t work, and what others can expect from me, framed as a reusable template.',
-    url: 'https://www.linkedin.com/pulse/how-work-me-you-including-template-laura-olivarez-9ptzf/',
-  },
   {
     title: 'Can You Design a Space You Don\'t Understand?',
     date: 'April 2026',
@@ -578,12 +581,12 @@ export const timeline = [
 
 export const rooms = [
   { key: 'work', label: 'Work', path: '/work', desc: 'Case studies from real projects: Verivox, dility, TeamWorx Security.' },
-  { key: 'thinking', label: 'Thinking', path: '/thinking', desc: 'Essays and reflections on UX, design philosophy, and leadership.' },
+  { key: 'thinking', label: 'Thinking', path: '/thinking', desc: 'How I think, through one worked example.' },
   {
     key: 'lab',
     label: 'Lab',
     path: '/lab',
-    desc: 'Personal experiments outside client work: an AI-generated relaxation channel, an affirmation-driven music project, a first dive into data analytics, and a community and knowledge hub for service designers.',
+    desc: 'Personal experiments outside client work: an AI-generated relaxation channel, an affirmation-driven music project, a first dive into data analytics, a community and knowledge hub for service designers, and a few things I’ve written.',
   },
   { key: 'about', label: 'About', path: '/about', desc: 'Who I am and how I got here.' },
   {
@@ -602,3 +605,239 @@ If something here still feels like it's finding its shape — so am I. This site
 
 export const linkedInUrl = 'https://www.linkedin.com/in/lauraolivarez/'
 export const resumeUrl = '/Laura-Olivarez-Resume.pdf'
+
+// "My Approach to the Unknown": a third formula for the Thinking page only
+// (kept out of `philosophy` so it doesn't also appear in Design/Product mode).
+export const unknownFormula = {
+  title: 'My Approach to the Unknown',
+  lhs: 'Designing in an unfamiliar domain',
+  parts: ['Desk research', 'A sharper question', 'Fast prototypes', 'Expert feedback', 'Honest limits'],
+}
+
+// Worked example for the Thinking page (source: thinking-unfamiliar-domain-draft-v1.md,
+// sections B and C). This is thinking content, not a case study: no client, no shipped
+// product, no outcome metrics. Text in *single asterisks* renders italic, **double** bold.
+//
+// Board images: drop a file named after `figure.file` into src/assets/images/thinking/
+// (png, jpg, jpeg or webp) and it replaces the placeholder and becomes enlargeable.
+export const unknownExample = {
+  label: 'WORKED EXAMPLE · APRIL 2026 · SOLO EXPERIMENT · NO CLIENT · NO SHIPPED PRODUCT · NOT VALIDATED WITH USERS',
+  heading: "What I do when I don't know the domain",
+  intro:
+    'A month-long experiment in a space I had no real experience in: data-intensive observability dashboards. The usual route is deep stakeholder interviews, shadowing users and slowly building domain knowledge. I asked a different question: can I understand a space without direct access to users, using only research, patterns and limited feedback?',
+  steps: [
+    {
+      number: '01',
+      title: 'Understand the problem',
+      paragraphs: [
+        'Research kept returning three themes. Alert fatigue leads to noise and overwhelm. Fragmented tools break workflows. Data without meaning slows decisions. The core issue: a lack of meaningful signal-to-impact translation.',
+      ],
+      figure: {
+        file: 'step-01-problem-understanding',
+        placeholder:
+          'COMING SOON: image of the problem understanding board (alert fatigue, fragmented tools, data without meaning)',
+        caption: 'Problem understanding board (Figma)',
+        alt: 'Figma research board: a list of sources on alert fatigue and tool fragmentation, a summary of user friction and business impact, and a user survey with two sticky-note answers.',
+        boardUrl:
+          'https://www.figma.com/proto/SDBSOgRpxcJ18LzoKxacK2/data-intensive--dashboards-less-alert-noise?node-id=2027-786&t=1LbEetgZQmOoFMk2-1&scaling=min-zoom&content-scaling=fixed&page-id=5%3A4',
+      },
+    },
+    {
+      number: '02',
+      title: 'Let one real voice change the direction',
+      paragraphs: [
+        'One survey response from a cybersecurity professional matched the research patterns and showed how they personally deal with their pain point. That moved the concept from "another optimized dashboard" to "a system partner that reduces decision-making failure". The real issue isn\'t too much data. It\'s not being able to act with confidence in time.',
+        "One practitioner's survey response supported that. One. So I treat it as a strong hypothesis, not a validated solution, and that's exactly what the write-up says.",
+      ],
+    },
+    {
+      number: '03',
+      title: 'Reframe the question',
+      paragraphs: [
+        'Instead of "How do we improve dashboards?", I asked: *How might we turn complex data into clear, prioritized, decision-ready insights under pressure?*',
+      ],
+      figure: {
+        file: 'step-02-challenge-framing',
+        // Thumbnail is the top part of the board; the full board opens on click.
+        fullFile: 'step-02-challenge-framing-full',
+        partialHint: 'Partial view · click for full board',
+        partialCaption: 'Challenge framing board (Figma): top part only, click the image to see the full board',
+        placeholder: 'COMING SOON: image of the challenge framing board (the reframed question)',
+        caption: 'Challenge framing board (Figma)',
+        alt: 'Figma define board, top part shown: a problem statement in two versions, a design challenge and a long-term goal. Opens the full board, which continues into a result naming the root cause as a lack of meaningful signal-to-impact translation and a system partner to reduce decision-making failure.',
+        boardUrl:
+          'https://www.figma.com/proto/SDBSOgRpxcJ18LzoKxacK2/data-intensive--dashboards-less-alert-noise?node-id=2027-941&t=V7bkz9YL2ceoCl6N-1&scaling=min-zoom&content-scaling=fixed&page-id=13%3A119',
+      },
+    },
+    {
+      number: '04',
+      title: 'Prototype fast, and say what the prototypes are',
+      paragraphs: [
+        "I built quick prototypes in Figma Make and Magic Patterns. Same structured prompt, very different results: Magic Patterns worked best for me, and with Figma Make I still need to find the right prompting style. These screens are thinking artifacts to validate direction, not perfection. They follow design rules or accessibility standards as close as possible during fast prototyping.",
+      ],
+      figure: {
+        // No board image: the prototype screenshots below show the same screens.
+        linkOnly: true,
+        caption: 'Ideation board (Figma)',
+        boardUrl:
+          'https://www.figma.com/proto/SDBSOgRpxcJ18LzoKxacK2/data-intensive--dashboards-less-alert-noise?node-id=2053-2788&t=L57mUQetsagzwKyt-1&scaling=min-zoom&content-scaling=fixed&page-id=13%3A128',
+      },
+      prototypes: {
+        intro: "Prototypes are thinking artifacts, not finished design. They follow design rules or accessibility standards as close as possible during fast prototyping.",
+        // Screenshots (files in src/assets/images/thinking/), then the plain link list.
+        screenshots: [
+          {
+            tool: 'Figma Make',
+            file: 'prototype-figma-make-v0-1',
+            caption: 'Figma Make prototype, v0.1 (several screens)',
+            alt: 'Screenshot of the Figma Make prototype v0.1: a light dashboard titled SignalFlow AI, with summary tiles, priority signals, system metric charts and active incidents.',
+          },
+          {
+            tool: 'Figma Make',
+            file: 'prototype-figma-make-v0-2',
+            caption: 'Figma Make prototype, v0.2 (one long screen)',
+            alt: 'Screenshot of the Figma Make prototype v0.2: one long dark screen titled Observability Intelligence, with health tiles, AI-powered insights and actionable alerts.',
+          },
+          {
+            tool: 'Magic Patterns',
+            file: 'prototype-magic-patterns-v0-1',
+            caption: 'Magic Patterns prototype, v0.1',
+            alt: 'Screenshot of the Magic Patterns prototype v0.1: a dark dashboard with a priority signals list, error rate and latency charts, an affected services table and a root cause analysis panel.',
+          },
+          {
+            tool: 'Magic Patterns',
+            file: 'prototype-magic-patterns-v0-2',
+            caption: 'Magic Patterns prototype, v0.2',
+            alt: 'Screenshot of the Magic Patterns prototype v0.2: a dark dashboard named Nexus Observability, with prioritized alerts, decision insights and an investigation drill-down.',
+          },
+        ],
+        links: [
+          {
+            tool: 'Figma Make',
+            label: 'Figma Make prototype, v0.1 (several screens)',
+            url: 'https://www.figma.com/make/nBFwAc1zCX5ZGfNqXDa4z2/SignalFlow-AI--Obersvatility-Platform?t=5JNSrwkNbBTJyPOh-20&fullscreen=1',
+          },
+          {
+            tool: 'Figma Make',
+            label: 'Figma Make prototype, v0.2 (one long screen)',
+            url: 'https://www.figma.com/make/lJ2jrOIMMjrnAXipJiS235/Execute-Action?p=f&fullscreen=1',
+          },
+          {
+            tool: 'Magic Patterns',
+            label: 'Magic Patterns prototype, v0.1',
+            url: 'https://www.magicpatterns.com/c/82jzyg4ofmdvpvbmbxhnaj/preview?hideToolbar=true',
+          },
+          {
+            tool: 'Magic Patterns',
+            label: 'Magic Patterns prototype, v0.2',
+            url: 'https://www.magicpatterns.com/c/nzw5sjagtjyjdvf7hft9gm/preview?hideToolbar=true',
+          },
+          {
+            tool: 'Figma',
+            label: 'General Figma file',
+            url: 'https://www.figma.com/design/SDBSOgRpxcJ18LzoKxacK2/data-intensive--dashboards-less-alert-noise?node-id=2027-786',
+          },
+        ],
+        note: "Figma Make prototypes can go offline when they aren't updated. If a link doesn't open, the screenshots above show what it contained.",
+      },
+    },
+  ],
+  taught: {
+    heading: 'What it taught me',
+    paragraphs: [
+      'This approach is powerful but incomplete. You can move fast, generate strong hypotheses and get surprisingly close to the problem. You cannot replace real user understanding. What you create is a strong starting point, not a validated solution.',
+    ],
+    sequence:
+      "The sequence I'd use now: **Research · Hypothesize · Prototype · Validate · Repeat (fast).** Not replacing depth, but accelerating the path towards it.",
+  },
+  article: {
+    label: 'Read the full article on LinkedIn',
+    url: 'https://www.linkedin.com/pulse/can-you-design-space-dont-understand-laura-olivarez-dqg0c/',
+  },
+  survey: {
+    tag: 'Optional',
+    label: 'Share your perspective, a 1-minute survey',
+    url: 'https://forms.gle/tHy14Pjqp1Af2UzKA',
+  },
+}
+
+// "At a glance" figure for the Thinking worked example: four shifts in how one idea
+// changed (FROM struck through, TO in full ink), a closing line and the sequence.
+export const unknownGlance = {
+  label: 'THE THINKING, AT A GLANCE',
+  listLabel: 'Four shifts in thinking',
+  shifts: [
+    {
+      step: '01 · UNDERSTAND',
+      from: 'Alert fatigue, broken workflows, slow decisions',
+      to: 'A lack of meaningful signal-to-impact translation',
+    },
+    {
+      step: '02 · LISTEN',
+      from: 'Another optimized dashboard',
+      to: 'A system partner that reduces decision-making failure',
+    },
+    {
+      step: '03 · REFRAME',
+      from: 'How do we improve dashboards?',
+      to: 'How might we turn complex data into clear, prioritized, decision-ready insights under pressure?',
+    },
+    {
+      step: '04 · PROTOTYPE',
+      from: 'Carefully crafted screens',
+      to: 'Thinking artifacts to validate direction, not perfection',
+    },
+  ],
+  closing: 'A strong starting point, not a validated solution.',
+  sequence: 'Research · Hypothesize · Prototype · Validate · ',
+  sequenceLoop: 'Repeat (fast)',
+}
+
+// Essay shown on the About page, under "How I work" (moved from the Lab Writing list).
+export const workWithMe =
+{
+  title: 'How to Work With Me (Including Template)',
+  date: 'Sept 30, 2025',
+  dek: 'A personal working-style guide — how I work best, what doesn\'t work, and what others can expect from me, framed as a reusable template.',
+  url: 'https://www.linkedin.com/pulse/how-work-me-you-including-template-laura-olivarez-9ptzf/',
+}
+
+// "Constraint" framing for the Thinking worked example: why it was built, what is real
+// vs reconstructed, what to reuse, and what is still open.
+export const unknownConstraint = {
+  why: {
+    label: 'WHY I BUILT IT',
+    text: "Some of my most relevant work is a cybersecurity product built under government restrictions, where I couldn't show the work or talk to real users. So I recreated the constraint, not the project: a domain I had no experience in (observability dashboards), no user access, and the same way of working. Research, pattern recognition and fast AI-assisted prototyping with Figma Make and Magic Patterns.",
+  },
+  trio: [
+    { label: 'REAL', text: 'The research, the reasoning, and one practitioner survey response.' },
+    { label: 'RECONSTRUCTED', text: 'The situation. An unfamiliar domain and no access to users.' },
+    { label: 'NOT THERE', text: 'A client, a shipped product, an outcome metric, validation.' },
+  ],
+  again: {
+    heading: "What I'd use again",
+    intro: 'From doing it once, not from a study.',
+    items: [
+      {
+        lead: 'Recreate the constraint, not the confidential work.',
+        text: 'The restricted project stays restricted. What transfers is the situation.',
+      },
+      {
+        lead: "Label what's real and what's reconstructed.",
+        text: 'No client, no shipped product, no outcome metric, said every time.',
+      },
+      {
+        lead: 'Show decisions, not just screens.',
+        text: 'Screens show what I made. Decisions show why.',
+      },
+      {
+        lead: "Say what's unvalidated.",
+        text: "One survey response is a start, not proof. The prototypes are thinking artifacts and don't fully meet accessibility standards.",
+      },
+    ],
+  },
+  still: {
+    label: 'STILL WORKING ON',
+    text: 'SignalFlow needs more practitioner input before it moves from hypothesis to something stronger.',
+  },
+}

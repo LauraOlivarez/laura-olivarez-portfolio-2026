@@ -332,44 +332,6 @@
   }
 }
 
-/* Essay list (Thinking) */
-.essay-entry {
-  padding-block: clamp(1.5rem, 4vw, 2.25rem);
-  border-top: var(--rule-thin) solid var(--color-rule);
-}
-
-.essay-entry:last-child {
-  border-bottom: var(--rule-thin) solid var(--color-rule);
-}
-
-.essay-entry__date {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  color: var(--color-ink-faint);
-}
-
-.essay-entry__title {
-  font-family: var(--font-serif);
-  font-size: var(--fs-h4);
-  margin-top: 0.5rem;
-}
-
-.essay-entry__title a {
-  text-decoration: none;
-}
-
-.essay-entry__title a:hover {
-  color: var(--color-accent);
-}
-
-.essay-entry__dek {
-  font-family: var(--font-sans);
-  font-size: var(--fs-support);
-  color: var(--color-ink-soft);
-  margin-top: 0.5rem;
-  max-width: 40rem;
-}
-
 /* Lab entries */
 .lab-entry {
   padding-block: clamp(1.75rem, 4vw, 2.5rem);
@@ -478,3 +440,25 @@
   transition: background-color 1.6s ease-out;
 }
 
+
+/* Lab: Writing sub-section (separate from the experiments) */
+.lab-writing {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  scroll-margin-top: 5.5rem;
+}
+
+.lab-writing__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  padding-bottom: 1rem;
+}
+
+.lab-entry__title-link {
+  text-decoration: none;
+}
+
+.lab-entry__title-link:hover {
+  color: var(--color-accent);
+}

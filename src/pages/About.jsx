@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import RequireMode from '../components/RequireMode'
 import portrait from '../assets/images/laura-olivarez-portrait.jpg'
-import { timeline } from '../data/content'
+import FormulaBlock from '../components/FormulaBlock'
+import { philosophy, timeline, unknownFormula, workWithMe } from '../data/content'
 
 function AboutContent() {
   return (
@@ -33,6 +34,35 @@ function AboutContent() {
           learn something, it&rsquo;s almost always fantasy — which is actually how a fantasy-creature
           YouTube channel became one of my side projects (see <Link className="text-link" to="/lab">Lab</Link>).
         </p>
+      </div>
+
+      <div className="about-formulas">
+        <p className="section-number">How I work</p>
+        <div className="formula-stack">
+          {philosophy.map((f) => (
+            <FormulaBlock key={f.title} title={f.title} lhs={f.lhs} parts={f.parts} />
+          ))}
+          <FormulaBlock title={unknownFormula.title} lhs={unknownFormula.lhs} parts={unknownFormula.parts} />
+        </div>
+
+        <article className="lab-entry about-essay">
+          <div className="lab-entry__head">
+            <h2 className="lab-entry__title">
+              <a className="lab-entry__title-link" href={workWithMe.url} target="_blank" rel="noopener noreferrer">
+                {workWithMe.title}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </h2>
+            <span className="status-tag">Essay</span>
+          </div>
+          <p className="archive-entry__meta">{workWithMe.date}</p>
+          <p className="lab-entry__desc">{workWithMe.dek}</p>
+          <div className="lab-entry__links">
+            <a className="text-link" href={workWithMe.url} target="_blank" rel="noopener noreferrer">
+              Read on LinkedIn →
+            </a>
+          </div>
+        </article>
       </div>
 
       <div className="about-timeline">

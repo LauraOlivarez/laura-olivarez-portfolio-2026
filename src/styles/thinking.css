@@ -1,0 +1,597 @@
+/* Thinking page: worked example ("What I do when I don't know the domain").
+   A calm vertical sequence: no arrows, nothing that looks clickable between
+   steps. Reuses .journey-text and .journey-link from journey.css. */
+
+.ex {
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.ex__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-snug);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  max-width: 52rem;
+}
+
+.ex__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  margin-top: 1rem;
+  max-width: 40rem;
+}
+
+.ex__intro {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-ink-soft);
+  max-width: var(--measure);
+  margin-top: 1rem;
+}
+
+.ex-steps {
+  list-style: none;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+}
+
+.ex-step {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem 1.5rem;
+  padding-block: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.ex-step__number {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  padding-top: 0.55rem;
+}
+
+.ex-step__body {
+  min-width: 0;
+}
+
+.ex-step__title,
+.ex-taught__heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.ex-step__title {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  max-width: 36rem;
+}
+
+.ex-taught {
+  border-top: var(--rule-thin) solid var(--color-rule);
+  padding-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  margin-left: 6.5rem;
+}
+
+.ex-taught__heading {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+}
+
+.ex-taught__sequence strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.ex-survey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+/* Board image (placeholder or real image) in a fixed 16:10 frame */
+.ex-figure {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+}
+
+.ex-figure .zoom__trigger {
+  max-width: none;
+}
+
+.zoom--ratio .zoom__trigger img {
+  aspect-ratio: var(--zoom-ratio);
+  object-fit: contain;
+  background: var(--color-surface);
+}
+
+.ex-figure__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.4rem;
+}
+
+.ex-figure__caption {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-snug);
+  color: var(--color-ink-faint);
+}
+
+/* Prototypes under step 04 */
+.ex-proto {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: var(--rule-thin) solid var(--color-rule);
+  max-width: 52rem;
+}
+
+.ex-proto__intro {
+  margin-top: 0;
+}
+
+.ex-proto__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+
+.ex-proto__item .zoom__trigger {
+  max-width: none;
+}
+
+.ex-proto__caption {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-snug);
+  color: var(--color-ink-faint);
+  margin-top: 0.5rem;
+}
+
+.tool-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-soft);
+  border: var(--rule-thin) solid var(--color-rule-strong);
+  padding: 0.1rem 0.45rem;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.ex-proto__list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.ex-proto__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.ex-proto__list li:last-child {
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.ex-proto__note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-support);
+  font-style: italic;
+  line-height: var(--lh-snug);
+  color: var(--color-ink-faint);
+  margin-top: 0.9rem;
+  max-width: 40rem;
+}
+
+@media (max-width: 760px) {
+  .ex-step {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .ex-step__number {
+    padding-top: 0;
+  }
+
+  .ex-taught {
+    margin-left: 0;
+  }
+
+  .ex-proto__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Partial thumbnail: fade the bottom edge so it reads as cut off */
+.zoom--partial .zoom__trigger::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  pointer-events: none;
+}
+
+.zoom--partial .zoom__hint {
+  z-index: 1;
+}
+
+/* ---- "At a glance": four shifts (FROM struck through, TO in full ink) ---- */
+.glance {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.glance__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-snug);
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+}
+
+.glance__list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border-top: var(--rule-thin) solid var(--color-ink);
+  border-bottom: var(--rule-thin) solid var(--color-rule-strong);
+}
+
+.glance__shift {
+  padding: 1.25rem 0;
+}
+
+.glance__shift + .glance__shift {
+  border-top: var(--rule-thin) solid var(--color-rule);
+}
+
+.glance__step {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.glance__from,
+.glance__to {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.glance__from {
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-support);
+  line-height: var(--lh-snug);
+  color: var(--color-ink-faint);
+}
+
+.glance__from s {
+  text-decoration-thickness: 1px;
+}
+
+.glance__to {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  color: var(--color-ink);
+}
+
+.glance__tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--color-ink-soft);
+  border: var(--rule-thin) solid var(--color-rule-strong);
+  padding: 0.05rem 0.35rem;
+  text-decoration: none;
+}
+
+.glance__foot {
+  margin-top: 1.5rem;
+}
+
+.glance__closing {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  max-width: 34rem;
+}
+
+.glance__sequence {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+  margin-top: 0.75rem;
+}
+
+.glance__loop {
+  white-space: nowrap;
+}
+
+.glance__loop svg {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-left: 0.4rem;
+}
+
+@media (min-width: 1024px) {
+  .glance__list {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr 1.15fr;
+  }
+
+  .glance__shift {
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+
+  .glance__shift:first-child {
+    padding-left: 0;
+  }
+
+  .glance__shift + .glance__shift {
+    border-top: 0;
+    border-left: var(--rule-thin) solid var(--color-rule);
+  }
+
+  .glance__foot {
+    margin-left: calc(100% / 4.5);
+    margin-top: 2rem;
+  }
+}
+
+/* Gentle fade of the four columns; content is visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .glance--ready .glance__shift {
+    opacity: 0;
+  }
+
+  .glance--in .glance__shift {
+    opacity: 1;
+    transition: opacity 600ms ease;
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+}
+
+@media print {
+  .glance__shift {
+    opacity: 1 !important;
+  }
+}
+
+/* ---- Disclosure: "Read the full example" ---- */
+.ex-details {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: var(--rule-thin) solid var(--color-ink);
+  border-bottom: var(--rule-thin) solid var(--color-rule-strong);
+}
+
+.ex-details__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+
+.ex-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ex-details__summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Plus (closed) / minus (open), drawn with thin lines: no arrows */
+.ex-details__mark {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.ex-details__mark::before,
+.ex-details__mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.ex-details__mark::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.ex-details__mark::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.ex-details[open] .ex-details__mark::after {
+  display: none;
+}
+
+.ex-step {
+  scroll-margin-top: 5.5rem;
+}
+
+.ex-steps {
+  margin-top: 0;
+}
+
+.ex-links {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  max-width: 52rem;
+}
+
+.ex-links .ex-proto__list {
+  margin-top: 0;
+}
+
+.ex-outside {
+  border-top: 0;
+  margin-left: 0;
+  padding-top: 1.25rem;
+}
+
+@media print {
+  .ex-details > :not(summary) {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  .ex-details__mark {
+    display: none;
+  }
+}
+
+/* ---- Constraint framing: why, real/reconstructed/not there, what I'd use again, still working on ---- */
+.ex-why {
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  max-width: 52rem;
+}
+
+.ex-why__label,
+.ex-still__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.ex-why__text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--color-ink-soft);
+  margin-top: 0.6rem;
+}
+
+.ex-trio {
+  margin: 1.5rem 0 0;
+  border-top: var(--rule-thin) solid var(--color-rule-strong);
+}
+
+.ex-trio__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+
+.ex-trio__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  padding-top: 0.2rem;
+}
+
+.ex-trio__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+}
+
+.ex-again {
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.ex-again__intro {
+  font-family: var(--font-sans);
+  font-size: var(--fs-support);
+  color: var(--color-ink-faint);
+  margin-top: 0.5rem;
+}
+
+.ex-again__list {
+  margin: 1rem 0 0;
+  padding-left: 1.75rem;
+  max-width: var(--measure);
+}
+
+.ex-again__list li {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-ink-soft);
+  padding-left: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.ex-again__list li::marker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--color-accent);
+}
+
+.ex-again__list strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.ex-still {
+  margin-top: clamp(1.5rem, 3.5vw, 2rem);
+  max-width: 52rem;
+}
+
+.ex-still__text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 760px) {
+  .ex-trio__row {
+    grid-template-columns: 1fr;
+  }
+
+  .ex-again {
+    margin-left: 0;
+  }
+}

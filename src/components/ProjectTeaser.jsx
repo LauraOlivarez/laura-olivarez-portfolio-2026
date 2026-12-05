@@ -11,6 +11,7 @@ export default function ProjectTeaser({ project }) {
   return (
     <ZoomImage
       src={project.teaserImage}
+      fullSrc={project.teaserFullImage}
       alt={project.teaserImageAlt}
       caption={project.teaserCaption}
       linkTo={`/product-stories/${project.slug}`}
